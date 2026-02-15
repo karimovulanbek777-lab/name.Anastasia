@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Anastasia</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a001f, #000);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Карточка */
+.card {
+  background: rgba(0,0,0,0.5);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,0,80,0.6);
+  z-index: 10;
+}
+
+h1 {
+  font-size: 38px;
+  color: #ff4d88;
+  animation: glow 2s infinite alternate;
+  margin: 0;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff4d88; }
+  to   { text-shadow: 0 0 30px #ff1f6a; }
+}
+
+.card p {
+  font-size: 18px;
+  margin-top: 10px;
+  color: #ff99aa;
+}
+
+/* Звёзды */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle { from{opacity:0.2;} to{opacity:1;} }
+
+/* Падающие сердца */
+.heart {
+  position: absolute;
+  top: -10px;
+  font-size: 22px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall { 
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; } 
+}
+
+/* Кнопка Play Music */
+#ytBtn {
+  margin-top: 15px;
+  padding: 5px 10px;
+  font-size: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #1DB954;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 0 6px #1DB954;
+}
+
+/* Мини-плеер YouTube с прозрачностью */
+#ytPlayer {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  width: 400px;   /* больше размер */
+  height: 225px;  /* пропорция 16:9 */
+  display: none;
+  z-index: 5;
+  opacity: 0.5;   /* прозрачность 50% */
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>For Anastasia</h1>
+  <p>You make my world magical ✨</p>
+</div>
+
+<button id="ytBtn">Play Music 🎵</button>
+
+<div id="ytPlayer">
+  <iframe id="ytIframe"
+          src="https://www.youtube.com/embed/7maJOI3QMu0?controls=1"
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen
+          style="width:100%; height:100%;">
+  </iframe>
+</div>
+
+<script>
+// Звёзды
+for(let i=0;i<120;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  document.body.appendChild(star);
+}
+
+// Сердечки
+const colors=['#ff6f91','#ff3d7f','#ff9aa2','#ff1744','#ffb3c6','#ff99aa','#ff007f'];
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.color=colors[Math.floor(Math.random()*colors.length)];
+  heart.style.animationDuration=(2+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,200);
+
+// Блёстки при клике
+document.body.addEventListener("click", e=>{
+  for(let i=0;i<6;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerText="✨";
+    s.style.left=e.clientX+"px";
+    s.style.top=e.clientY+"px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  }
+});
+
+// Кнопка YouTube показывает плеер
+document.getElementById("ytBtn").addEventListener("click", ()=>{
+  document.getElementById("ytPlayer").style.display="block";
+  document.getElementById("ytBtn").style.display="none";
+  const iframe = document.getElementById("ytIframe");
+  iframe.src += "&autoplay=1";
+});
+</script>
+
+</body>
+</html>
